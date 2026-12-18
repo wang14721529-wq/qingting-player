@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qingting-player"
+version = "4.1.0"
+description = "Qingting (轻听) — lightweight local desktop music player built with PyQt6, single-instance IPC, pinyin search, playlists, and optional voice control."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["music-player", "pyqt6", "desktop", "audio", "playlist", "pinyin", "ipc"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Environment :: X11 Applications :: Qt",
+  "Topic :: Multimedia :: Sound/Audio :: Players",
+]
+dependencies = [
+  "PyQt6>=6.4",
+]
+
+[project.optional-dependencies]
+voice = ["pyaudio", "webrtcvad"]
+aec = ["numpy", "soundcard"]
+wakeword = ["openwakeword", "numpy"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+qingting = "qingting.cli:main"
+qingting-watchdog = "qingting.watchdog:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "gui: PyQt6 GUI smoke tests (run with QT_QPA_PLATFORM=offscreen)",
+]
