@@ -438,12 +438,14 @@ def rss_mb() -> float:
 
             cnt = _PMC()
             cnt.cb = ctypes.sizeof(_PMC)
-            ctypes.windll.psapi.GetProcessMemoryInfo(
-                ctypes.windll.kernel32.GetCurrentProcess(),
-                ctypes.byref(cnt),
-                cnt.cb,
-            )
-            return cnt.WorkingSetSize / 1024.0 / 1024.0
+            get_proc = ctypes.windll.kernel32.GetCurrentProcess
+            get_proc.restype = wintypes.HANDLE
+            get_mem = ctypes.windll.psapi.GetProcessMemoryInfo
+            get_mem.argtypes = [wintypes.HANDLE, ctypes.POINTER(_PMC), wintypes.DWORD]
+            get_mem.restype = wintypes.BOOL
+            if get_mem(get_proc(), ctypes.byref(cnt), cnt.cb):
+                return cnt.WorkingSetSize / 1024.0 / 1024.0
+            return -1.0
         except Exception:
             return -1.0
     try:

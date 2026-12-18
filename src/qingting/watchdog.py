@@ -137,3 +137,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 1
         time.sleep(max(0.1, args.delay))
         log_message(f"Restart #{restarts}...")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
