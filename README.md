@@ -113,6 +113,13 @@ QT_QPA_PLATFORM=offscreen pytest -q
 
 Tests cover pure logic (config/XDG/APPDATA resolution, WAV/FLAC/MP3 duration probing, playlist sorting/stepping/M3U/JSON import-export, pinyin search, i18n, voice command rules, wake-word gating, SRT formatting, play stats), live `QLocalServer`/`QLocalSocket` IPC roundtrip, offscreen PyQt6 GUI smoke checks, and both static AST + runtime assertions that `QSystemTrayIcon.showMessage` is never invoked.
 
+## Roadmap
+
+Tracked in [GitHub Issues](https://github.com/wang14721529-wq/qingting-player/issues):
+
+- [#1](https://github.com/wang14721529-wq/qingting-player/issues/1) — Linux MPRIS2 / D-Bus media key integration (preserving the zero-tray-balloon invariant)
+- [#2](https://github.com/wang14721529-wq/qingting-player/issues/2) — Expand English localization coverage to secondary context menus and voice command rules
+
 ## License
 
 MIT

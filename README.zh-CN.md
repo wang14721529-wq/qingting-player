@@ -113,6 +113,13 @@ QT_QPA_PLATFORM=offscreen pytest -q
 
 测试覆盖：配置路径解析与旧字段迁移、WAV/FLAC/MP3 时长解析、歌单排序/步进/M3U 与 JSON 导入导出、拼音首字母搜索、双语文案、中文语音规则、唤醒词门控、SRT 格式化、播放统计、本地 `QLocalServer`/`QLocalSocket` 通信、无头 `offscreen` PyQt6 界面冒烟测试，以及静态 AST 与运行时双重断言确保绝不触发托盘弹窗。
 
+## 路线图（Roadmap）
+
+对应追踪于 [GitHub Issues](https://github.com/wang14721529-wq/qingting-player/issues)：
+
+- [#1](https://github.com/wang14721529-wq/qingting-player/issues/1) — 支持 Linux MPRIS2 / D-Bus 媒体键集成（继续坚守无托盘弹窗原则）
+- [#2](https://github.com/wang14721529-wq/qingting-player/issues/2) — 将英文双语化覆盖扩展至深层右键菜单与语音指令规则模板
+
 ## 许可证
 
 MIT
